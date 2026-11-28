@@ -6,6 +6,8 @@
 
 Free on the [Blender Extensions platform](https://extensions.blender.org/add-ons/click-joints/). Blender 4.2 LTS, 5.2 LTS and 5.3.
 
+Or drag [this link](https://extensions.blender.org/download/sha256:d1643ba56f09540986a3a951d78fbc5046ad5744fd30c324730ae5b9f980fe3d/add-on-click-joints-v0.1.1.zip?repository=%2Fapi%2Fv1%2Fextensions%2F&blender_version_min=4.2.0) into Blender 4.2 or newer: it installs Click Joints in one step, and Blender tells you when there is an update.
+
 Want a whole figure that moves? **[Click Joints Pro](https://duinhouwer8.gumroad.com/l/click-joints-pro)** reads your rig and puts a hinge with an end stop at every elbow and knee, and a ball joint at shoulders, hips and neck. $19 once, [details below](#pro-in-addition-to-everything-above).
 
 ## Free
@@ -27,7 +29,7 @@ Want a whole figure that moves? **[Click Joints Pro](https://duinhouwer8.gumroad
 - No rig? Six body-part presets: place the 3D cursor and click Shoulder, Hip, Neck, Elbow, Knee or Ankle.
 - Hinge with end stop and pose slider, red where parts hit past the stop, and spacing checks between joints.
 
-Measured in Blender, not print tested by us yet: print a test joint first. Works best on figures of about 200 mm or taller with separate arms and legs, in Blender 4.5 or newer. A joint that does not fit is skipped, and the list says why. The free Click Joints and Pro can not be enabled at the same time: disable the free one first.
+Measured in Blender. Print the [Fit test strip](https://dortus.com/click-joints/#fit-test) first: every printer is different. Works best on figures with separate arms and legs, at about 200 mm tall or more. Best in Blender 4.5 and newer; in Blender 4.2 it works, but some joints may need to be placed by hand (the list tells you which). A joint that does not fit is skipped, and the list says why. The free Click Joints and Pro can not be enabled at the same time: disable the free one first.
 
 On Gumroad: personal license $19, studio license (up to 5 people) $59, all Pro 1.x updates included: https://duinhouwer8.gumroad.com/l/click-joints-pro
 
@@ -37,7 +39,9 @@ The free Click Joints stays free and keeps getting fixes. What changed in each v
 
 ## Install
 
-Edit > Preferences > Get Extensions, search "Click Joints". Or download the zip from the releases and use Install from Disk.
+Drag the link at the top into Blender, or open Edit > Preferences > Get Extensions and search "Click Joints". Or download the zip from the releases and use Install from Disk.
+
+Using Click Joints? A short review on [Blender Extensions](https://extensions.blender.org/add-ons/click-joints/reviews/) helps other people find it.
 
 ## Report a problem
 
