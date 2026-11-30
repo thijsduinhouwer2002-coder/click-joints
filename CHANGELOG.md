@@ -2,10 +2,15 @@
 
 Click Joints (free) for Blender. The newest version is on top.
 
-## Unreleased
+## 0.1.3 (2026-11-30)
+
+### Fixed
+- A knee joint on a figure with separate toes (for example Blender's Human Base Meshes) no longer leaves small loose pieces of the toes in the body part. The whole foot stays with the lower leg.
+- On some figures, a knee joint could leave the sole of the foot as a loose piece. The foot now stays with the leg.
 
 ### Added
 - "Report a problem" at the bottom of the Click Joints tab opens a bug report on GitHub with your Click Joints, Blender and system versions already filled in. Nothing is sent until you submit it yourself.
+- After a Good fit and an export, one small line at the bottom of the panel links to the reviews on Blender Extensions. Click the link or the X and it does not ask again. No popups.
 
 ## 0.1.1 (2026-11-16)
 
