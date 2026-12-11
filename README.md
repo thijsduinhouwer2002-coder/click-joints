@@ -1,8 +1,10 @@
 # Click Joints
 
-![Click Joints: place a ball joint on a wooden figure, bend the arm, and see the fit ring and the exploded parts](media/click-joints.gif)
+![Render: the free VRoid sample avatar (CC0) as a poseable figure, made with Click Joints Pro. Free: place each joint yourself. Pro: the whole figure in one click.](media/droom.jpg)
 
-**Click where it should bend, and Click Joints cuts a printable ball joint that fits, and shows how far it bends before you print.**
+**Your character, as a poseable figure on your desk.** Click where it should bend, and Click Joints cuts a printable ball joint that fits, and shows how far it bends before you print.
+
+![Click Joints: place a ball joint on a wooden figure, bend the arm, and see the fit ring and the exploded parts](media/click-joints.gif)
 
 Free on the [Blender Extensions platform](https://extensions.blender.org/add-ons/click-joints/). Blender 4.2 LTS, 5.2 LTS and 5.3.
 
