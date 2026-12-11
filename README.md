@@ -8,7 +8,7 @@ Free on the [Blender Extensions platform](https://extensions.blender.org/add-ons
 
 Or drag [this link](https://extensions.blender.org/download/sha256:5b62ea57aabf5769047b55fe3cad866dc2fa8676522602d8505b7a0a2d72440d/add-on-click-joints-v0.1.4.zip?repository=%2Fapi%2Fv1%2Fextensions%2F&blender_version_min=4.2.0) into Blender 4.2 or newer: it installs Click Joints in one step, and Blender tells you when there is an update.
 
-Want a whole figure that moves? **[Click Joints Pro](https://duinhouwer8.gumroad.com/l/click-joints-pro)** reads your rig and puts a hinge with an end stop at every elbow and knee, and a ball joint at shoulders, hips and neck. $19 once, [details below](#pro-in-addition-to-everything-above).
+Want a whole figure that moves? **[Click Joints Pro](https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=web-github-readme)** reads your rig and puts a hinge with an end stop at every elbow and knee, and a ball joint at shoulders, hips and neck. $19 once, [details below](#pro-in-addition-to-everything-above).
 
 ## Free
 
@@ -29,11 +29,11 @@ Want a whole figure that moves? **[Click Joints Pro](https://duinhouwer8.gumroad
 - No rig? Six body-part presets: place the 3D cursor and click Shoulder, Hip, Neck, Elbow, Knee or Ankle.
 - Hinge with end stop and pose slider, red where parts hit past the stop, and spacing checks between joints.
 
-Measured in Blender. Print the [Fit test strip](https://dortus.com/click-joints/#fit-test) first: every printer is different. Works best on figures with separate arms and legs, at about 200 mm tall or more. Best in Blender 4.5 and newer; in Blender 4.2 it works, but some joints may need to be placed by hand (the list tells you which). A joint that does not fit is skipped, and the list says why. The free Click Joints and Pro can not be enabled at the same time: disable the free one first.
+Measured in Blender. Print the [Fit test strip](https://dortus.com/click-joints/?utm_source=web-github-readme#fit-test) first: every printer is different. Works best on figures with separate arms and legs, at about 200 mm tall or more. Best in Blender 4.5 and newer; in Blender 4.2 it works, but some joints may need to be placed by hand (the list tells you which). A joint that does not fit is skipped, and the list says why. The free Click Joints and Pro can not be enabled at the same time: disable the free one first.
 
-On Gumroad: personal license $19, studio license (up to 5 people) $59, all Pro 1.x updates included: https://duinhouwer8.gumroad.com/l/click-joints-pro
+On Gumroad: personal license $19, studio license (up to 5 people) $59, all Pro 1.x updates included: https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=web-github-readme
 
-Also sold on [Superhive](https://superhivemarket.com/products/click-joints-pro), with its own price and update terms.
+Also sold on [Superhive](https://superhivemarket.com/products/click-joints-pro?utm_source=web-github-readme), with its own price and update terms.
 
 The free Click Joints stays free and keeps getting fixes. What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
