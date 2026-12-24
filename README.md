@@ -47,6 +47,13 @@ Drag the link at the top into Blender, or open Edit > Preferences > Get Extensio
 
 Using Click Joints? A short review on [Blender Extensions](https://extensions.blender.org/add-ons/click-joints/reviews/) helps other people find it.
 
+## Guides
+
+- [Export a posed character as an STL](https://dortus.com/click-joints/gids/export-posed-character-stl/?utm_source=github-readme&utm_medium=guides): what the STL exporter keeps, and how to get the size right
+- [Make Manifold deletes your object](https://dortus.com/click-joints/gids/make-manifold-deletes-object/?utm_source=github-readme&utm_medium=guides): why it happens and what to do first
+- [Mixamo character to a poseable figure](https://dortus.com/click-joints/gids/mixamo-character-3d-print/?utm_source=github-readme&utm_medium=guides)
+- [VRM or VRoid avatar to STL](https://dortus.com/avatar/gids/vrm-to-stl/?utm_source=github-readme&utm_medium=guides)
+
 ## Report a problem
 
 Open an issue here: https://github.com/thijsduinhouwer2002-coder/click-joints/issues
