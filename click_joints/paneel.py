@@ -1,9 +1,10 @@
 """Zijbalk (N), tabblad Click Joints: drie genummerde stappen met elk één grote knop."""
 import math
+import textwrap
 
 import bpy
 
-from . import exporteer, passing, schaal
+from . import exporteer, gesloten, passing, schaal
 
 
 # Plekken voor uitbreidingen (issue 70): elke functie krijgt (layout, context) en tekent op die plek in het paneel.
@@ -62,6 +63,85 @@ def buig_tekst(ob):
     return f"Bends \u00b1{hoek}\u00b0"
 
 
+GROOT_VLAKKEN = 150_000  # daarboven zegt het paneel vooraf dat een gewricht minuten kan duren
+
+
+def kogel_plek_tekst(inst, scene):
+    """Waar het kogelmidden landt: zoveel mm voorbij de cursor langs de as (maat.maten, zonder het model te meten).
+    Met Auto kiest Click Joints de maat pas bij Place joint; dan de verhouding (1,4 keer de straal = 0,7 keer de
+    diameter, voor kleine kogels iets meer). Kort: de zijbalk is standaard zo'n 35 tekens breed (lokaal schermbeeld)."""
+    from .eigenschappen import eenheid_per_mm
+    from .maat import maten
+    if inst.kogel_auto:
+        return "Ball centre 0.7 x size past cursor"
+    u = eenheid_per_mm(scene)
+    return f"Ball centre {maten(inst, u)['midden_z'] / u:.0f} mm past cursor"
+
+
+_HULP = """Save your work first. If File > New closes this help, press N in the 3D view and reopen Click Joints > First steps.
+1. Choose File > New > General. Click the grey start cube and press H to hide it.
+2. Choose File > Save As and save the file in a new folder. Your STL files will go into a folder click_joints next to it.
+3. With the mouse over the 3D view, press N if the sidebar is hidden. Open the Click Joints tab and click Load sample character.
+4. In the menu above the 3D view, choose View > Frame Selected, then View > Viewpoint > Front.
+5. Hold Shift and right click on a knee, about a quarter of the way up the figure. Scroll down to Place joint and click it.
+6. The body floats up to show the ball. The STL files do not change. Exploded view turns this off.
+7. The lower leg is still the chosen part. Left-click the chest to choose the body instead.
+8. Shift + right click on the other knee, where you see it now. Scroll down and click Place joint.
+9. Scroll down and click Export STL. The folder click_joints now has three files: two lower legs and the rest of the figure.
+Too close or too thin? Repeat steps 7 and 8. Always set the 3D cursor after you use Exploded view or Bend, not before.
+Made a cut in the wrong place? Press Ctrl + Z immediately, then set the 3D cursor again. Do not undo a refused cut."""
+
+
+def eerste_paar(context, ob):
+    """Alleen het eerste zichtbare paar uit dezelfde bron, zonder verborgen vervolg."""
+    if ob is None or not ob.get("cj_deel") or not ob.get("cj_bron"):
+        return None
+    bron = context.scene.objects.get(ob["cj_bron"])
+    if bron is None or bron.get("cj_deel"):
+        return None
+    paar = []
+    for deel in context.scene.objects:
+        if deel is not None and deel.get("cj_deel"):
+            paar.append(deel)
+            if len(paar) > 2:
+                return None
+    if len(paar) != 2 or ob not in paar or {o["cj_deel"] for o in paar} != {"A", "B"}:
+        return None
+    if any(o.get("cj_bron") != bron.name or not o.visible_get() for o in paar):
+        return None
+    return bron
+
+
+def wacht_op_voorbeeld(context, ob):
+    """Bij het kiezen of verbergen van de kubus is het voorbeeld niet meer actief."""
+    if ob is None or ob.type != "MESH" or ob.get("cj_voorbeeld") or ob.get("cj_deel"):
+        return False
+    for obj in context.view_layer.objects:
+        if obj is not None and obj.get("cj_voorbeeld") and obj.visible_get():
+            if not any(o is not None and o.get("cj_bron") == obj.name for o in context.scene.objects):
+                # Ook als het verborgen is, telt alleen een object dat om het voorbeeld heen stond, niet elk eigen model.
+                # Vergelijk in de lokale ruimte van het actieve object, ook bij rotatie.
+                from mathutils import Vector
+                omzetting = ob.matrix_world.inverted_safe() @ obj.matrix_world
+                grenzen = [(min(as_), max(as_)) for as_ in zip(*ob.bound_box)]
+                if all(all(lo <= x <= hi for x, (lo, hi) in zip(omzetting @ Vector(p), grenzen))
+                       for p in obj.bound_box):
+                    return True
+    return False
+
+
+def oefenhulp(layout, context):
+    kop, inhoud = layout.panel("click_joints_sample_help", default_closed=True)
+    kop.label(text="First steps: two knees")
+    if inhoud is None:
+        return
+    breedte = max(15, min(55, int(context.region.width / context.preferences.system.ui_scale / 7) - 6))
+    for stap in _HULP.splitlines():
+        kolom = inhoud.column(align=True)
+        for regel in textwrap.wrap(stap, width=breedte, break_on_hyphens=False):
+            kolom.label(text=regel, translate=False)
+
+
 class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
     bl_label = "Click Joints"
     bl_idname = "CLICK_JOINTS_PT_paneel"
@@ -74,10 +154,50 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
         ob = context.active_object
         layout = self.layout
         teken(BOVEN, layout, context)
+        # 0.1.9 (stap 2 masterplan): bovenaan, zodat een nieuwe gebruiker zonder eigen model meteen iets ziet werken.
+        layout.operator("click_joints.voorbeeld", icon="USER")
+        oefenhulp(layout, context)
+        # Na H geeft Blender geen active_object meer, maar de kubus is in de laag nog wel het actieve object.
+        voor = ob if ob is not None else context.view_layer.objects.active
+        bron = eerste_paar(context, ob)
+        if bron is not None:
+            tip = layout.box()
+            if bron.get("cj_voorbeeld"):
+                tip.label(text="To cut a knee next,")
+                tip.label(text="click the chest.")
+            else:
+                tip.label(text="Click the part to cut next.")
+            tip.label(text="Then set the 3D cursor.")   # ook na een weigering: de cursor van voor Exploded view of Bend telt niet meer
+        elif ob is not None and ob.get("cj_voorbeeld") and not any(o.get("cj_bron") == ob.name for o in context.scene.objects):
+            tip = layout.box()
+            tip.label(text="Shift + right-click a knee,")
+            tip.label(text="then click Place joint.")
+            tip.label(text="Can't see the sample?")
+            tip.label(text="Select the object in front,")
+            tip.label(text="press H, then select the sample.")
+        elif wacht_op_voorbeeld(context, voor):
+            tip = layout.box()
+            if voor.visible_get():
+                tip.label(text="Is this blocking the sample?")
+                tip.label(text="Press H only if it is.")
+                tip.label(text="Select the sample to continue.")
+            else:  # naast de weggehaalde kubus is het voorbeeld maar een paar beeldpunten hoog: kies het in de lijst
+                tip.label(text="Click Sample character in the")
+                tip.label(text="list at the top right. Then")
+                tip.label(text="choose View > Frame Selected.")
 
         stap = layout.box()
         stap.label(text="1  Place", icon="PIVOT_CURSOR")
         stap.label(text=f"Mesh: {ob.name if ob else 'select a mesh'}")
+        if ob is not None and ob.type == "MESH" and not ob.get("cj_deel"):
+            # Issue 675: zie je vóór de knop dat haar en kleren mee gaan (of waarom een deel buiten blijft).
+            mee, buiten = gesloten.figuur_delen(context, ob)
+            if len(mee) > 1:
+                waar = "on this rig" if gesloten.rig_van(ob) is not None else "selected"
+                stap.label(text=f"+ {len(mee) - 1} part{'s' if len(mee) > 2 else ''} {waar}, joined into one",
+                           icon="LINKED")
+            for naam, reden in buiten[:3]:
+                stap.label(text=f"Left out: {naam} ({reden})", icon="BLANK1")
         if schaal.buiten_bereik(ob, context.scene):
             let = stap.box()
             let.alert = True
@@ -100,6 +220,15 @@ class CLICK_JOINTS_PT_paneel(bpy.types.Panel):
         rij.prop(inst, "kogel_mm")
         rij.prop(inst, "kogel_auto", toggle=True)
         stap.prop(inst, "speling_mm", slider=True)
+        if inst.soort == "KOGEL":
+            stap.prop(inst, "opening", slider=True)  # 14 dec: klikrand, te vinden met de Fit test: opening
+            stap.prop(inst, "kraag")  # 14 dec: kraag-naad, korte steel (maat.KRAAG_WAND_MM)
+            # Mixamo-proef 10 dec (punt 2): de koper verwachtte de kogel op de cursor; hij ligt een stuk verder langs de as.
+            stap.label(text=kogel_plek_tekst(inst, context.scene), icon="INFO")
+        if ob is not None and ob.type == "MESH" and len(ob.data.polygons) > GROOT_VLAKKEN:
+            # Mixamo-proef 10 dec (punt 5): 234.000 vlakken gaf 60 tot 260 s per gewricht zonder dat je iets zag.
+            stap.label(text=f"Large model: {len(ob.data.polygons):,} faces", icon="TIME")
+            stap.label(text="Each joint can take minutes", icon="BLANK1")
         teken(STAP2, stap, context)
         grote_knop(stap, "click_joints.plaats", "Place joint", "MOD_BOOLEAN")
         teken(STAP2_KEUS, stap, context)

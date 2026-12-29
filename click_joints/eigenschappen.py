@@ -27,12 +27,22 @@ class ClickJointsInstellingen(bpy.types.PropertyGroup):
     speling_mm: FloatProperty(
         name="Clearance (mm)", description="Gap between ball and socket in millimeters",
         default=0.2, min=0.05, max=1.0, step=1, precision=2)
+    opening: FloatProperty(
+        name="Opening", description="Width of the socket rim as a fraction of the ball (0.98 = 98%). Lower holds the "
+        "ball tighter, higher pushes in easier",
+        default=0.98, min=0.90, max=1.0, step=0.5, precision=3)
+    kraag: BoolProperty(
+        name="Collar gap (short neck)", description="Ball joint: the ball sits deep in the part with the socket, "
+        "on a short, strong neck. Between the two parts you see a small V-shaped gap, like on a ball-jointed doll, so "
+        "the joint can still bend. Off: the parts meet in a large round seam and the neck is longer",
+        default=True)
     kogel_mm: FloatProperty(
         name="Diameter (mm)", description="Diameter of the ball or pin in millimeters",
         default=5.0, min=1.0, max=50.0, step=10, precision=1, update=_handmatig)
     kogel_auto: BoolProperty(
-        name="Auto", description="Pick the diameter for you at Place joint: the largest ball with a good fit "
-        "(wall 1.5 mm or more), at most 60% of the thickness of the mesh at the cut. Typing a diameter turns this off", default=True)
+        name="Auto", description="Pick the diameter for you at Place joint: the largest ball that fits, at most 60% of the "
+        "thickness of the mesh at the cut. The joint can still come out Tight (wall under 1.5 mm); Place joint tells "
+        "you. Typing a diameter turns this off", default=True)
     soort: EnumProperty(
         name="Type", items=(("KOGEL", "Ball", "Ball and socket, turns in every direction"),
                              ("PEN", "Pin", "Pin and hole, turns around one axis")),

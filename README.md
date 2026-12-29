@@ -8,7 +8,7 @@
 
 Free on the [Blender Extensions platform](https://extensions.blender.org/add-ons/click-joints/). Blender 4.2 LTS, 5.2 LTS and 5.3.
 
-Or drag [this link](https://extensions.blender.org/download/sha256:00280f6862d0847597abbfc20efaa12147f676ff31bea774411d66e1716f6f6c/add-on-click-joints-v0.1.14.zip?repository=%2Fapi%2Fv1%2Fextensions%2F&blender_version_min=4.2.0) into Blender 4.2 or newer: it installs Click Joints in one step, and Blender tells you when there is an update.
+Or drag [this link](https://extensions.blender.org/download/sha256:daca3e723f8ff5503b5ea000db3484d0cd48efd5a2dfbd0fe10a13b658600dbf/add-on-click-joints-v0.1.15.zip?repository=%2Fapi%2Fv1%2Fextensions%2F&blender_version_min=4.2.0) into Blender 4.2 or newer: it installs Click Joints in one step, and Blender tells you when there is an update.
 
 Want a whole figure that moves? **[Click Joints Pro](https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=web-github-readme)** reads your rig and puts a hinge with an end stop at every elbow and knee, a ball joint at shoulders and neck, and at each hip a ball joint or, where none fits, a hinge that swings forward. $19 once, [details below](#pro-in-addition-to-everything-above).
 
@@ -43,7 +43,7 @@ The free Click Joints stays free and keeps getting fixes. What changed in each v
 
 ## Install
 
-Drag the link at the top into Blender, or open Edit > Preferences > Get Extensions and search "Click Joints". Or download the zip from the releases and use Install from Disk.
+Drag the link at the top into Blender, or open Edit > Preferences > Get Extensions and search "Click Joints". Or download the zip from [dortus.com](https://dortus.com/click-joints/?utm_source=github-readme&utm_medium=install#install) and use Install from Disk.
 
 Using Click Joints? A short review on [Blender Extensions](https://extensions.blender.org/add-ons/click-joints/reviews/) helps other people find it.
 
