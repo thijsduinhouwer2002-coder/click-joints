@@ -1,6 +1,6 @@
 # Click Joints
 
-![Render: the free VRoid sample avatar (CC0) as a poseable figure, made with Click Joints Pro. Free: place each joint yourself. Pro: the whole figure in one click.](media/droom.jpg)
+![Render: the free VRoid sample avatar (CC0) as a poseable figure, made with Click Joints Pro. Free: place each joint yourself. Pro: tries the whole figure in one click.](media/droom.jpg)
 
 **Your character, as a poseable figure on your desk.** Click where it should bend, and Click Joints cuts a printable ball joint that fits, and shows how far it bends before you print.
 
@@ -10,7 +10,7 @@ Free on the [Blender Extensions platform](https://extensions.blender.org/add-ons
 
 Or drag [this link](https://extensions.blender.org/download/sha256:daca3e723f8ff5503b5ea000db3484d0cd48efd5a2dfbd0fe10a13b658600dbf/add-on-click-joints-v0.1.15.zip?repository=%2Fapi%2Fv1%2Fextensions%2F&blender_version_min=4.2.0) into Blender 4.2 or newer: it installs Click Joints in one step, and Blender tells you when there is an update.
 
-Want a whole figure that moves? **[Click Joints Pro](https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=web-github-readme)** reads your rig and puts a hinge with an end stop at every elbow and knee, a ball joint at shoulders and neck, and at each hip a ball joint or, where none fits, a hinge that swings forward. $19 once, [details below](#pro-in-addition-to-everything-above).
+Want a whole figure that moves? **[Click Joints Pro](https://duinhouwer8.gumroad.com/l/click-joints-pro?utm_source=web-github-readme)** reads your rig and tries to place up to nine joints: a hinge with an end stop at every elbow and knee, a ball joint at shoulders and neck, and at each hip a ball joint or, where none fits, a hinge that swings forward. $19 once, [details below](#pro-in-addition-to-everything-above).
 
 ## Free
 
@@ -24,10 +24,10 @@ Want a whole figure that moves? **[Click Joints Pro](https://duinhouwer8.gumroad
 
 ## Pro, in addition to everything above
 
-- Figure from rig: one button reads your armature. Elbows and knees become hinges with an end stop, shoulders and neck become ball joints, and each hip gets a ball joint or, where none fits, a hinge that swings forward.
+- Figure from rig: one button reads your armature and tries to place up to nine joints: hinges with an end stop at elbows and knees, ball joints at shoulders and neck, and at each hip a ball joint or, where none fits, a hinge that swings forward. Results vary by model.
 - The end stop comes from Limit Rotation in your rig (30° to 150°). A side without a limit takes the other side; no limit at all gives a preset per body part.
 - A degree arc and number at every joint, and a joint list with where each range came from.
-- Recognises Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Creator, VRoid, Biped and Daz bone names.
+- Recognises Rigify, Mixamo, Auto-Rig Pro, Unreal, Character Creator, VRoid and Daz bone names. 3ds Max Biped skeletons do not work well yet: Pro 1.2.34 can cut through the chest or place no joints at all.
 - No rig? Six body-part presets: place the 3D cursor and click Shoulder, Hip, Neck, Elbow, Knee or Ankle.
 - Hinge with end stop and pose slider, red where parts hit past the stop, and spacing checks between joints.
 
